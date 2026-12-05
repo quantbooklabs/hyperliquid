@@ -1,0 +1,49 @@
+# Hyperliquid connector configuration.
+# Copy to config.yml and fill in your credentials.
+
+# Use mainnet URLs for production:
+#   hl_ws_url: wss://api.hyperliquid.xyz/ws
+#   hl_rest_url: https://api.hyperliquid.xyz
+hl_ws_url: wss://api.hyperliquid-testnet.xyz/ws
+hl_rest_url: https://api.hyperliquid-testnet.xyz
+
+# Name is this service's globally-unique identity — must match the
+# service's own name ("hyperliquid"). Sent as X-Service-Name when
+# connecting, and stamped as the Source on outbound envelopes. Falls back to
+# the process's working directory name if omitted, but should be set
+# explicitly. venue defaults to this value when omitted — set venue only if
+# it must differ from this service's own identity.
+name: hyperliquid
+
+symbols:
+    - coin: BTC
+      symbol: BTC-USDC
+    - coin: ETH
+      symbol: ETH-USDC
+
+slippage_pct: 3.0
+quantbook_ws_url: ws://localhost:8080/ws
+# Required if the Quantbook server has MASTER_PASSWORD set. Generate one in the
+# Explorer's "API Keys" panel. QUANTBOOK_API_KEY env var overrides this if set.
+# quantbook_api_key: ""
+reconnect_base_ms: 500
+reconnect_max_ms: 30000
+
+# Optional. How long (seconds) this service's durable account snapshots are
+# kept, overriding the Quantbook server's account_ttl_seconds. Leave unset to
+# use the server-wide value.
+# account_ttl_seconds: 2592000
+
+# Single-account shorthand — omit 'accounts' and set these top-level fields.
+# HL_PRIVATE_KEY env var overrides private_key_hex.
+private_key_hex: "0xYOUR_PRIVATE_KEY_HEX"
+account_address: "0xYOUR_MAIN_ACCOUNT_ADDRESS"
+
+# Multi-account — set 'accounts' to override the single-account shorthand above.
+# accounts:
+#   - account_id: "hl1"
+#     account_address: "0xACCOUNT_A_ADDRESS"
+#     private_key_hex: "0xACCOUNT_A_PRIVATE_KEY_HEX"
+#   - account_id: "hl2"
+#     account_address: "0xACCOUNT_B_ADDRESS"
+#     private_key_hex: "0xACCOUNT_B_PRIVATE_KEY_HEX"
